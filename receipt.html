@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Receipt — ZAFES</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="wrap prose">
+  <h1>Official receipt</h1>
+  <div id="receipt-box" class="receipt-box"><p class="muted">Loading…</p></div>
+</main>
+<script>
+const FN_BASE = 'https://YOUR-PROJECT.supabase.co/functions/v1';
+const token = new URLSearchParams(location.search).get('token');
+const box = document.getElementById('receipt-box');
+if (!token || !/^[a-z0-9]{24}$/.test(token)) {
+  box.innerHTML = '<p>That receipt link is not valid.</p>';
+} else {
+  fetch(`${FN_BASE}/receipt?token=${encodeURIComponent(token)}`)
+    .then(r => r.json())
+    .then(d => {
+      if (!d.ok) throw new Error(d.error || 'Receipt not found.');
+      const c = d.contribution;
+      box.innerHTML = `
+        <p class="code">${c.receipt_code}</p>
+        <p><strong>${c.name}</strong> gave
+           <strong>${c.currency} ${(c.amount_cents / 100).toFixed(2)}</strong>
+           to <strong>${c.fund}</strong>.</p>
+        <p>Date: ${new Date(c.paid_at).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' })}</p>
+        <p class="muted">Thank you for supporting ZAFES.</p>`;
+    })
+    .catch(e => { box.innerHTML = `<p>${e.message}</p>`; });
+}
+</script>
+</body>
+</html>

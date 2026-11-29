@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Updates — ZAFES</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">ZAF<span>ES</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="/">Home</a><a href="/about.html">About</a><a href="/work.html">Our work</a>
+      <a href="/updates.html" aria-current="page">Updates</a><a href="/give.html">Give</a>
+      <a href="/partner.html">Partner</a><a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap prose">
+  <h1>Updates</h1>
+  <p class="lede">News from fellowships and the national office.</p>
+  <div id="list" class="grid cols-2"><p class="muted">Loading…</p></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><div>© <span id="year"></span> ZAFES.</div></div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+document.querySelector('.nav-toggle').addEventListener('click', () => {
+  document.getElementById('nav').classList.toggle('open');
+});
+
+// Public read of published updates. Requires a public RLS policy on `updates`
+// where status = 'sent' AND publish_public = 1.
+const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
+const ANON_KEY = 'YOUR-ANON-KEY';
+fetch(`${SUPABASE_URL}/rest/v1/updates?status=eq.sent&publish_public=eq.1&order=sent_at.desc&limit=50`, {
+  headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` },
+})
+  .then(r => r.json())
+  .then(rows => {
+    const list = document.getElementById('list');
+    if (!Array.isArray(rows) || rows.length === 0) {
+      list.innerHTML = '<p class="muted">No updates yet.</p>';
+      return;
+    }
+    list.innerHTML = rows.map(u => `
+      <article class="card">
+        <p class="muted">${new Date(u.sent_at || u.created_at).toLocaleDateString('en-GB')}</p>
+        <h3>${u.title}</h3>
+        <p>${u.body.slice(0, 220)}${u.body.length > 220 ? '…' : ''}</p>
+      </article>`).join('');
+  })
+  .catch(() => {
+    document.getElementById('list').innerHTML = '<p class="muted">Could not load updates.</p>';
+  });
+</script>
+</body>
+</html>

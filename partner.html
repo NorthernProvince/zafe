@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Partner with us — ZAFES</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">ZAF<span>ES</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="/">Home</a><a href="/about.html">About</a><a href="/work.html">Our work</a>
+      <a href="/updates.html">Updates</a><a href="/give.html">Give</a>
+      <a href="/partner.html" aria-current="page">Partner</a><a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap prose">
+  <h1>Partner with ZAFES</h1>
+  <p class="lede">Partners pray, give, and serve alongside students. Join us.</p>
+
+  <form id="partner-form">
+    <label>Full name <input name="name" required minlength="2" maxlength="120" autocomplete="name"></label>
+    <label>Email <input name="email" type="email" autocomplete="email"></label>
+    <label>Phone <input name="phone" type="tel" placeholder="0977 000 000" autocomplete="tel"></label>
+    <label>How would you like to partner?
+      <select name="ways">
+        <option value="prayer">Prayer</option>
+        <option value="giving">Giving</option>
+        <option value="volunteering">Volunteering</option>
+        <option value="all">All of the above</option>
+      </select>
+    </label>
+    <button class="btn" type="submit">Join as a partner</button>
+  </form>
+  <div id="partner-result" class="notice" hidden></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><div>© <span id="year"></span> ZAFES.</div></div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const FN_BASE = 'https://YOUR-PROJECT.supabase.co/functions/v1';
+const form = document.getElementById('partner-form');
+const out = document.getElementById('partner-result');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  out.hidden = false; out.classList.remove('error'); out.textContent = 'Sending…';
+  const body = Object.fromEntries(new FormData(form));
+  try {
+    const res = await fetch(`${FN_BASE}/partner`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || 'Could not save.');
+    out.textContent = data.welcome || 'Thank you — you are now a partner.';
+    form.reset();
+  } catch (err) { out.classList.add('error'); out.textContent = err.message; }
+});
+</script>
+</body>
+</html>

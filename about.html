@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>About — ZAFES</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">ZAF<span>ES</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="/">Home</a><a href="/about.html" aria-current="page">About</a>
+      <a href="/work.html">Our work</a><a href="/updates.html">Updates</a>
+      <a href="/give.html">Give</a><a href="/partner.html">Partner</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap prose">
+  <h1>About ZAFES</h1>
+  <p class="lede">The Zambia Fellowship of Evangelical Students is a student-led movement on campuses across Zambia.</p>
+  <h2>Our vision</h2>
+  <p>Students transformed by the gospel, campuses renewed for Christ, and churches strengthened by faithful graduates.</p>
+  <h2>Our mission</h2>
+  <p>We help students meet Jesus, grow in him through Scripture and community, and serve his church and their nation.</p>
+  <h2>Our values</h2>
+  <ul>
+    <li><strong>Scripture.</strong> The Bible shapes everything we do.</li>
+    <li><strong>Prayer.</strong> We depend on God, not on ourselves.</li>
+    <li><strong>Students.</strong> Students lead students.</li>
+    <li><strong>Church.</strong> We serve and are accountable to the local church.</li>
+  </ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><div>© <span id="year"></span> ZAFES.</div></div>
+</footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.querySelector('.nav-toggle').addEventListener('click', () => {
+    const n = document.getElementById('nav');
+    n.classList.toggle('open');
+    document.querySelector('.nav-toggle').setAttribute('aria-expanded', n.classList.contains('open'));
+  });
+</script>
+</body>
+</html>
