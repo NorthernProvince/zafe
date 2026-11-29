@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ZAFES — Zambia Fellowship of Evangelical Students</title>
+  <meta name="description" content="ZAFES equips students in Zambia to follow Jesus and serve his church.">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">ZAF<span>ES</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/work.html">Our work</a>
+      <a href="/updates.html">Updates</a>
+      <a href="/blog.html">Blog</a>
+      <a href="/cf-resources.html">CF resources</a>
+      <a href="/publications.html">Publications</a>
+      <a href="/reports.html">Reports</a>
+      <a href="/gallery.html">Gallery</a>
+      <a href="/give.html">Give</a>
+      <a href="/partner.html">Partner</a>
+      <a href="/pray.html">Pray</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="muted">Zambia Fellowship of Evangelical Students</p>
+    <h1>Students transformed by the gospel, campuses renewed for Christ.</h1>
+    <p class="lede">ZAFES is a student-led movement on campuses across Zambia. We exist to help students meet Jesus, grow in him, and serve his church and their nation.</p>
+    <div class="actions">
+      <a class="btn" href="/give.html">Give now</a>
+      <a class="btn ghost" href="/partner.html">Become a partner</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>What we do</h2>
+    <div class="grid cols-3">
+      <div class="card">
+        <h3>Bible study groups</h3>
+        <p>Weekly small groups where students open Scripture together, ask honest questions, and learn to follow Jesus.</p>
+      </div>
+      <div class="card">
+        <h3>Leadership training</h3>
+        <p>Equipping student leaders to serve their fellowships, their campuses, and their churches with conviction and skill.</p>
+      </div>
+      <div class="card">
+        <h3>Mission and outreach</h3>
+        <p>Sending students to share the gospel on campus, in their communities, and across Zambia during holidays.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <h2>Latest updates</h2>
+    <div class="grid cols-2">
+      <article class="card">
+        <p class="muted">National office</p>
+        <h3>Prayer and fasting week</h3>
+        <p>Join fellowships across Zambia as we set aside a week to seek God together for the new term.</p>
+        <a href="/updates.html">Read more</a>
+      </article>
+      <article class="card">
+        <p class="muted">Student ministry</p>
+        <h3>New executive committees inducted</h3>
+        <p>Campus fellowships have elected their new committees. Pray for wisdom and unity as they lead.</p>
+        <a href="/updates.html">Read more</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="max-width:46rem">
+    <h2>Support the work</h2>
+    <p>Every gift helps a student meet Jesus and grow as a disciple — Bible study materials, leadership training, transport for missions, and the day-to-day running of the ministry.</p>
+    <a class="btn" href="/give.html">Give today</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© <span id="year"></span> ZAFES. All rights reserved.</div>
+    <div>
+      <a href="/contact.html">Contact</a> ·
+      <a href="/give.html">Give</a> ·
+      <a href="/unsubscribe.html">Unsubscribe</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const t = document.querySelector('.nav-toggle');
+  const n = document.getElementById('nav');
+  t.addEventListener('click', () => {
+    const open = n.classList.toggle('open');
+    t.setAttribute('aria-expanded', open);
+  });
+</script>
+</body>
+</html>
